@@ -1,0 +1,6 @@
+nodeLinker: hoisted
+shamefullyHoist: true
+ignoreScripts: true
+verifyDepsBeforeRun: false
+allowBuilds:
+  esbuild: false

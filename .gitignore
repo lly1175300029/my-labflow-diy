@@ -1,0 +1,14 @@
+backend/target/
+frontend-admin/node_modules/
+frontend-admin/dist/
+frontend-mobile/node_modules/
+frontend-mobile/dist/
+deploy/nginx/www/
+deploy/nginx/logs/
+deploy/nginx/temp/
+*.log
+*.tmp
+.vscode/
+.idea/
+*.iml
+.DS_Store

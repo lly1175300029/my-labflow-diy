@@ -1,0 +1,50 @@
+:root {
+  --lab-green: #16794b;
+  --lab-green-dark: #0f5e3a;
+  --lab-green-light: #e8f7ef;
+  --lab-ink: #18281e;
+  --lab-muted: #7c9082;
+  --lab-bg: #f4f7f4;
+  --lab-border: #e4ede7;
+  --van-primary-color: #16794b;
+  --van-button-border-radius: 12px;
+  --van-font-size-md: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #e9efea;
+  color: var(--lab-ink);
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* 手机竖屏内容宽度固定，桌面浏览器查看时居中显示 */
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--lab-bg);
+  box-shadow: 0 0 42px rgba(29, 64, 43, 0.06);
+}
