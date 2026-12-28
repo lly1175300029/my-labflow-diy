@@ -12,3 +12,5 @@ deploy/nginx/temp/
 .idea/
 *.iml
 .DS_Store
+# Office temporary lock files
+~$*
