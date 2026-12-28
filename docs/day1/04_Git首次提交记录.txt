@@ -1,0 +1,46 @@
+My LabFlow DIY 实验室预约管理系统
+Git 首次提交记录
+记录日期：2026-12-28
+
+仓库路径：C:\Users\11753\Desktop\my-labflow-diy
+当前分支：main
+提交身份：李璐垚 <1175300029@qq.com>
+
+一、首次提交（完整项目）
+commit fe9c26c8751451a62b4e2900d5631789b2bc138e
+Author:     李璐垚 <1175300029@qq.com>
+AuthorDate: 2026-12-28 09:47:26 +0800
+Commit:     李璐垚 <1175300029@qq.com>
+CommitDate: 2026-12-28 09:47:26 +0800
+
+    feat(M-01~M-11): My LabFlow DIY initial complete project
+
+    122 files changed, 10383 insertions(+)
+
+二、清理 Word 临时锁文件的后续提交
+commit 572a2723af3eb66d4d8a242a0837be73e52877ba
+Author:     李璐垚 <1175300029@qq.com>
+AuthorDate: 2026-12-28 09:51:36 +0800
+Commit:     李璐垚 <1175300029@qq.com>
+CommitDate: 2026-12-28 09:51:36 +0800
+
+    chore: ignore and untrack Word temporary lock files
+
+    4 files changed, 3 insertions(+), 1 deletion(-)
+
+三、提交后的检查结果
+- 当前分支：main
+- 工作区：clean（在提交 docs/day1/ 第一天交付物之前）
+- 已被 Git 跟踪的文件数：119（清理 3 个 Word 锁文件后）
+- .gitignore 已包含：~$*（忽略 Word/WPS 临时锁文件）
+- 大文件/生成物已忽略：node_modules、dist、backend/target、deploy/nginx/www、logs、*.log 等
+
+四、用于答辩验证的命令
+cd "C:\Users\11753\Desktop\my-labflow-diy"
+git log --oneline --decorate -5
+git status
+git status --short | Select-String "node_modules|target/|dist/|nginx/www"
+
+说明：本记录保存的是项目初始化阶段的两个提交。第一天新增的 docs/day1/ 文档作为后续阶段性文档提交，提交信息为
+docs(day1): add feasibility report, requirements spec and division table
+最新提交哈希请用 git log --oneline --decorate -5 查看。
