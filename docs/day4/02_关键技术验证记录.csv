@@ -1,6 +1,6 @@
-﻿编号,验证项,方法 / 命令,结果,证据
-K-01,后端自动化测试（隔离副本）,Maven 3.9.9 + JDK 21，mvn -o -Dmaven.repo.local=... test,"Tests run: 7, Failures: 0, Errors: 0, Skipped: 0；BUILD SUCCESS",evidence/day4-mvn-test.log
-K-02,后端可执行 JAR 打包（隔离副本）,mvn -o -Dmaven.repo.local=... package -DskipTests,"BUILD SUCCESS；JAR 61,304,732 字节；SHA-256 A8234325AD08A704249E4105824B9ED29F10D403E9D4D62EEFF34EED6D6B79BE",evidence/day4-mvn-package.log；build/MyLabFlow-build-20261229.zip
+编号,验证项,方法 / 命令,结果,证据
+K-01,后端自动化测试（隔离副本）,Maven 3.9.9 + JDK 21，mvn -o -Dmaven.repo.local=... test,"Tests run: 7, Failures: 0, Errors: 0, Skipped: 0；BUILD SUCCESS",evidence/day4-mvn-test.txt
+K-02,后端可执行 JAR 打包（隔离副本）,mvn -o -Dmaven.repo.local=... package -DskipTests,"BUILD SUCCESS；JAR 61,304,732 字节；SHA-256 A8234325AD08A704249E4105824B9ED29F10D403E9D4D62EEFF34EED6D6B79BE",evidence/day4-mvn-package.txt；build/MyLabFlow-build-20261229.zip
 K-03,PC 管理后台类型检查,node node_modules/vue-tsc/bin/vue-tsc.js --noEmit,退出码 0，无类型错误,本次命令实测
 K-04,PC 管理后台生产构建,node node_modules/vite/bin/vite.js build,built in 29.58s，退出码 0；dist/index.html SHA-256 0AAE2FB807582AC967D0078C08662F0D86276D80D7685BAC146C298793EAEFF3,frontend-admin/dist；docs/day4/build/MyLabFlow-build-20261229.zip
 K-05,学生 H5 类型检查,node node_modules/vue-tsc/bin/vue-tsc.js --noEmit,退出码 0，无类型错误,本次命令实测
