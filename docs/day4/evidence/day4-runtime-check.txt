@@ -1,0 +1,28 @@
+﻿My LabFlow DIY - Day 4 runtime verification (2026-12-29 Asia/Shanghai)
+
+[Listening ports]
+8089 LISTEN pid=16976 proc=nginx
+8081 LISTEN pid=37848 proc=java
+3306 LISTEN pid=32664 proc=mysqld
+6379 LISTEN pid=31332 proc=redis-server
+
+[Health GET http://127.0.0.1:8089/api/health]
+{"status":"UP","service":"my-labflow-backend","database":"UP","cache":"UP","time":"2026-12-29 10:49:04"}
+
+[Static / SPA route status]
+http://127.0.0.1:8089/ -> 200 text/html; charset=utf-8
+http://127.0.0.1:8089/h5/ -> 200 text/html; charset=utf-8
+http://127.0.0.1:8089/reservations -> 200 text/html; charset=utf-8
+http://127.0.0.1:8089/h5/reservations -> 200 text/html; charset=utf-8
+
+[Redis keys matching learn:* (redis-cli --scan)]
+learn:lab:list:all
+learn:lab:detail:1
+learn:lab:list:enabled
+learn:lab:detail:3
+
+[Demo database row counts after cleanup]
+user	4
+lab	3
+fixed_schedule	2
+reservation	3

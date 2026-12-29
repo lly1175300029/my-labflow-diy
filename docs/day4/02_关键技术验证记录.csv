@@ -1,0 +1,14 @@
+﻿编号,验证项,方法 / 命令,结果,证据
+K-01,后端自动化测试（隔离副本）,Maven 3.9.9 + JDK 21，mvn -o -Dmaven.repo.local=... test,"Tests run: 7, Failures: 0, Errors: 0, Skipped: 0；BUILD SUCCESS",evidence/day4-mvn-test.log
+K-02,后端可执行 JAR 打包（隔离副本）,mvn -o -Dmaven.repo.local=... package -DskipTests,"BUILD SUCCESS；JAR 61,304,732 字节；SHA-256 A8234325AD08A704249E4105824B9ED29F10D403E9D4D62EEFF34EED6D6B79BE",evidence/day4-mvn-package.log；build/MyLabFlow-build-20261229.zip
+K-03,PC 管理后台类型检查,node node_modules/vue-tsc/bin/vue-tsc.js --noEmit,退出码 0，无类型错误,本次命令实测
+K-04,PC 管理后台生产构建,node node_modules/vite/bin/vite.js build,built in 29.58s，退出码 0；dist/index.html SHA-256 0AAE2FB807582AC967D0078C08662F0D86276D80D7685BAC146C298793EAEFF3,frontend-admin/dist；docs/day4/build/MyLabFlow-build-20261229.zip
+K-05,学生 H5 类型检查,node node_modules/vue-tsc/bin/vue-tsc.js --noEmit,退出码 0，无类型错误,本次命令实测
+K-06,学生 H5 生产构建,node node_modules/vite/bin/vite.js build,built in 6.64s，退出码 0；dist/index.html SHA-256 608E4AA05DDB0DD4E6854317B8763BC89ADD95BCAB5EB5189C1314F5D14C9A37,frontend-mobile/dist；docs/day4/build/MyLabFlow-build-20261229.zip
+K-07,运行健康检查,GET http://127.0.0.1:8089/api/health,HTTP 200；status=UP，service=my-labflow-backend，database=UP，cache=UP,本次实测；evidence/day4-smoke-results.json（health）
+K-08,中间件端口,Get-NetTCPConnection 检查 8089/8081/3306/6379,8089 nginx、8081 java、3306 mysqld、6379 redis-server 均为 LISTEN,本次实测
+K-09,Nginx 入口与 SPA 回退,GET /、/h5/、/reservations、/h5/reservations、/api/health,全部 HTTP 200；前两个为 text/html，最后为 application/json,本次实测
+K-10,25 个业务接口实机联调,通过 Nginx 8089 发真实 HTTP 请求（学生/管理员 JWT）,25/25 API 返回预期；总检查 38/38 通过（含 401/403/409、有效 xlsx 校验）,evidence/day4-smoke-results.json
+K-11,双端浏览器页面实测,Chrome headless（CDP）：PC 1440×900，H5 390×844,15/15 检查通过：PC 登录+6 页面标题；H5 登录+4 页面；H5 #app 实测宽 390px,evidence/day4-browser-results.json；assets/fig4_*.png
+K-12,演示数据基线恢复,备份后重灌 database/init/02_seed.sql,users=4、labs=3、fixed_schedule=2、reservation=3；种子日期相对今天（2026-12-30、12-31、2027-01-01）,本次环境处理（使自动化测试脱离旧时间数据）
+K-13,构建产物归档,Compress-Archive 打包 JAR + 两个 dist,"MyLabFlow-build-20261229.zip，56,057,885 字节；SHA-256 F2D77437FD1F8A56BDCBE0AB7BA8447488B2349F8C54A100F0AF032B25D59EED",docs/day4/build/MyLabFlow-build-20261229.zip

@@ -1,0 +1,26 @@
+﻿接口编号,方法,路径,调用端,实机联调结果（经 Nginx 8089）,差异与处理
+API-01,POST,/api/user/login,PC + H5,200 管理员/学生登录成功；返回JWT、tokenType、expiresIn、UserVO,无差异；签名与返回结构一致，未修改接口
+API-02,GET,/api/user/info,PC + H5,200 学生/管理员信息正确，不含 password,无差异；签名与返回结构一致，未修改接口
+API-03,GET,/api/user/list,PC 管理员,200 分页 UserVO，keyword/role/status 筛选生效,无差异；签名与返回结构一致，未修改接口
+API-04,POST,/api/user/add,PC 管理员,"200 新增学生成功；role=0,status=1",无差异；签名与返回结构一致，未修改接口
+API-05,PUT,/api/user/update,PC 管理员,200 姓名/状态更新成功,无差异；签名与返回结构一致，未修改接口
+API-06,PUT,/api/user/resetPwd,PC 管理员,200 重置成功；新密码可登录,无差异；签名与返回结构一致，未修改接口
+API-07,GET,/api/lab/list,PC + H5,200 管理员全量；禁用临时机房不出现在学生列表,无差异；签名与返回结构一致，未修改接口
+API-08,GET,/api/lab/{id},H5,200 机房详情正确（id=3）,无差异；签名与返回结构一致，未修改接口
+API-09,POST,/api/lab/add,PC 管理员,200 临时机房新增成功（id=4）,无差异；签名与返回结构一致，未修改接口
+API-10,PUT,/api/lab/update,PC 管理员,200 容量等更新成功,无差异；签名与返回结构一致，未修改接口
+API-11,PUT,/api/lab/status,PC 管理员,200 禁用/启用成功，学生列表过滤生效,无差异；签名与返回结构一致，未修改接口
+API-12,DELETE,/api/lab/{id},PC 管理员,200 临时机房删除成功,无差异；签名与返回结构一致，未修改接口
+API-13,GET,/api/fixedSchedule/list,PC 管理员,200 labId 筛选列表正确,无差异；签名与返回结构一致，未修改接口
+API-14,POST,/api/fixedSchedule/add,PC 管理员,200 临时固定时段新增成功（id=3）,无差异；签名与返回结构一致，未修改接口
+API-15,PUT,/api/fixedSchedule/update,PC 管理员,200 临时固定时段更新成功,无差异；签名与返回结构一致，未修改接口
+API-16,DELETE,/api/fixedSchedule/{id},PC 管理员,200 临时固定时段删除成功,无差异；签名与返回结构一致，未修改接口
+API-17,GET,/api/reservation/availability,H5,200 返回未来日期段槽与状态；数据来自 seeds,无差异；签名与返回结构一致，未修改接口
+API-18,POST,/api/reservation/add,H5 学生,200 新增待审核预约成功；冲突时段再次提交返回 409,无差异；签名与返回结构一致，未修改接口
+API-19,GET,/api/reservation/my,H5 学生,200 返回本人预约列表,无差异；签名与返回结构一致，未修改接口
+API-20,PUT,/api/reservation/cancel,H5 学生,200 取消待审核成功；重复取消 409,无差异；签名与返回结构一致，未修改接口
+API-21,GET,/api/reservation/all,PC 管理员,200 分页返回全部预约,无差异；签名与返回结构一致，未修改接口
+API-22,PUT,/api/reservation/audit,PC 管理员,200 审核通过成功，auditStatus=1,无差异；签名与返回结构一致，未修改接口
+API-23,GET,/api/reservation/stat,PC 管理员,200 返回统计、7 天趋势、状态分布,无差异；签名与返回结构一致，未修改接口
+API-24,GET,/api/reservation/export,PC 管理员,"200 application/vnd.openxmlformats…sheet；响应 4,168 字节，PK/ZIP 校验为有效 xlsx",与设计一致；不是 JSON ApiResponse（xlsx / 裸 Map）
+API-25,GET,/api/health,运维 / 健康检查,"200 裸 Map：status=UP, database=UP, cache=UP",与设计一致；不是 JSON ApiResponse（xlsx / 裸 Map）

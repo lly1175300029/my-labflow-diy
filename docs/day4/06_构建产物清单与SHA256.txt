@@ -1,0 +1,22 @@
+My LabFlow DIY — Day 4 build artifacts manifest
+Generated/verified: 2026-12-29 (Asia/Shanghai)
+
+[Release archive]
+path: C:\Users\11753\Desktop\my-labflow-diy\docs\day4\build\MyLabFlow-build-20261229.zip
+size: 56057885 bytes
+sha256: f2d77437fd1f8a56bdcbe0ab7ba8447488b2349f8c54a100f0af032b25d59eed
+entries: 43
+top-level entries: BUILD_INFO.txt, admin-dist, h5-dist, my-labflow-backend.jar
+zip test: OK
+
+[Fresh build outputs (copied into archive)]
+my-labflow-backend.jar size=61304732 sha256=a8234325ad08a704249e4105824b9ed29f10d403e9d4d62eeff34eed6d6b79be
+PC admin dist: path=C:\Users\11753\Desktop\my-labflow-diy\frontend-admin\dist; files=22; bytes=2636267; index.html sha256=0aae2fb807582ac967d0078c08662f0d86276d80d7685bac146c298793eaeff3
+H5 dist: path=C:\Users\11753\Desktop\my-labflow-diy\frontend-mobile\dist; files=19; bytes=651170; index.html sha256=608e4aa05ddb0dd4e6854317b8763bc89add95bcab5eb5189c1314f5d14c9a37
+
+[Deployed Nginx www vs fresh dist]
+frontend-admin/dist/index.html == deploy/nginx/www/admin/index.html: True
+frontend-mobile/dist/index.html == deploy/nginx/www/h5/index.html: True
+
+[Source baseline]
+main branch; latest commit at record generation: see docs/day4/05_Git提交记录.txt

@@ -1,0 +1,456 @@
+{
+  "checks": [
+    {
+      "key": "login_admin",
+      "method": "POST",
+      "path": "/user/login",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "管理员登录",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "login_student",
+      "method": "POST",
+      "path": "/user/login",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "学生登录",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "auth_missing_token",
+      "method": "GET",
+      "path": "/user/info",
+      "expected": 401,
+      "actual": 401,
+      "passed": true,
+      "detail": "未携带 JWT",
+      "code": 401,
+      "message": "请先登录"
+    },
+    {
+      "key": "auth_role_guard",
+      "method": "GET",
+      "path": "/user/list",
+      "expected": 403,
+      "actual": 403,
+      "passed": true,
+      "detail": "学生访问管理端接口",
+      "code": 403,
+      "message": "无权访问该资源"
+    },
+    {
+      "key": "user_info_student",
+      "method": "GET",
+      "path": "/user/info",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "user_info_admin",
+      "method": "GET",
+      "path": "/user/info",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "user_list",
+      "method": "GET",
+      "path": "/user/list?pageNum=1&pageSize=10&keyword=student&role=0&status=1",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "user_add",
+      "method": "POST",
+      "path": "/user/add",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "user_update",
+      "method": "PUT",
+      "path": "/user/update",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "user_reset_pwd",
+      "method": "PUT",
+      "path": "/user/resetPwd",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "login_new_user_new_pw",
+      "method": "POST",
+      "path": "/user/login",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "重置后新密码可登录",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "lab_list_admin",
+      "method": "GET",
+      "path": "/lab/list",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "lab_detail",
+      "method": "GET",
+      "path": "/lab/3",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "lab_add",
+      "method": "POST",
+      "path": "/lab/add",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "lab_update",
+      "method": "PUT",
+      "path": "/lab/update",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "lab_status_disable",
+      "method": "PUT",
+      "path": "/lab/status",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "student_lab_list_after_disable",
+      "method": "GET",
+      "path": "/lab/list",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "disabled_lab_hidden_from_student",
+      "method": "GET",
+      "path": "/lab/list",
+      "expected": "not present",
+      "actual": "not present",
+      "passed": true,
+      "detail": "禁用临时机房不在学生列表"
+    },
+    {
+      "key": "lab_status_enable",
+      "method": "PUT",
+      "path": "/lab/status",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "lab_detail_temp",
+      "method": "GET",
+      "path": "/lab/4",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "fixed_add",
+      "method": "POST",
+      "path": "/fixedSchedule/add",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "fixed_update",
+      "method": "PUT",
+      "path": "/fixedSchedule/update",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "fixed_list",
+      "method": "GET",
+      "path": "/fixedSchedule/list?labId=4",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "fixed_delete",
+      "method": "DELETE",
+      "path": "/fixedSchedule/3",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "availability",
+      "method": "GET",
+      "path": "/reservation/availability?labId=3&date=2027-01-06",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "未来第8天，无课程冲突",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "reservation_add_pending_cancel",
+      "method": "POST",
+      "path": "/reservation/add",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "reservation_my",
+      "method": "GET",
+      "path": "/reservation/my",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "reservation_cancel",
+      "method": "PUT",
+      "path": "/reservation/cancel",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "reservation_cancel_again",
+      "method": "PUT",
+      "path": "/reservation/cancel",
+      "expected": 409,
+      "actual": 409,
+      "passed": true,
+      "detail": "重复取消应409",
+      "code": 409,
+      "message": "仅待审核的预约可以取消"
+    },
+    {
+      "key": "reservation_add_pending_approve",
+      "method": "POST",
+      "path": "/reservation/add",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "reservation_all_admin",
+      "method": "GET",
+      "path": "/reservation/all?pageNum=1&pageSize=100",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "reservation_audit_approve",
+      "method": "PUT",
+      "path": "/reservation/audit",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "reservation_add_conflict",
+      "method": "POST",
+      "path": "/reservation/add",
+      "expected": 409,
+      "actual": 409,
+      "passed": true,
+      "detail": "已通过时段冲突应409",
+      "code": 409,
+      "message": "该时段已被预约，请选择其他时段"
+    },
+    {
+      "key": "dashboard_stat",
+      "method": "GET",
+      "path": "/reservation/stat",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    },
+    {
+      "key": "reservation_export",
+      "method": "GET",
+      "path": "/reservation/export?labId=3&date=2027-01-06&auditStatus=1",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "附件应为xlsx二进制"
+    },
+    {
+      "key": "export_is_valid_xlsx",
+      "method": "GET",
+      "path": "/reservation/export",
+      "expected": "valid zip/xlsx",
+      "actual": "valid",
+      "passed": true,
+      "detail": "bytes=4168"
+    },
+    {
+      "key": "health",
+      "method": "GET",
+      "path": "/health",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "database/cache health",
+      "code": null,
+      "message": null
+    },
+    {
+      "key": "lab_delete",
+      "method": "DELETE",
+      "path": "/lab/4",
+      "expected": 200,
+      "actual": 200,
+      "passed": true,
+      "detail": "",
+      "code": 0,
+      "message": "success"
+    }
+  ],
+  "state": {
+    "created": [
+      {
+        "type": "user",
+        "id": 5,
+        "username": "day4smoke103911"
+      },
+      {
+        "type": "fixed",
+        "id": 3,
+        "labId": 4
+      },
+      {
+        "type": "reservation",
+        "id": 11,
+        "purpose": "DAY4编码联调临时预约（将取消）"
+      },
+      {
+        "type": "reservation",
+        "id": 12,
+        "purpose": "DAY4编码联调临时预约（将审核通过）"
+      }
+    ],
+    "temp_lab_id": 4,
+    "temp_lab_deleted_via_api": true,
+    "stamp": "103911",
+    "test_user": "day4smoke103911",
+    "test_user_pw1": "Smoke@123456",
+    "test_user_pw2": "Smoke@654321",
+    "temp_lab_name": "DAY4联调临时机房_103911",
+    "future_date": "2027-01-06",
+    "test_user_id": 5
+  },
+  "health": {
+    "status": "UP",
+    "service": "my-labflow-backend",
+    "database": "UP",
+    "cache": "UP",
+    "time": "2026-12-29 10:39:16"
+  }
+}
