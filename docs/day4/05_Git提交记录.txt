@@ -1,0 +1,25 @@
+﻿My LabFlow DIY — Git 提交记录（截至 2026-12-29，实验四编码交付）
+Repository: https://github.com/lly1175300029/my-labflow-diy
+Branch: main
+Remote origin: https://github.com/lly1175300029/my-labflow-diy.git
+
+[git log --date=iso --pretty=format:%h | %ad | %an | %s]
+a89e757 | 2026-12-29 10:50:57 +0800 | 李璐垚 | docs(day4): track verification logs and update report references
+9da345a | 2026-12-29 10:49:29 +0800 | 李璐垚 | docs(day4): add coding implementation and verification deliverables
+5a47cb8 | 2026-12-29 10:23:53 +0800 | 李璐垚 | docs: remove plain-language explainer
+d4b038e | 2026-12-29 10:20:10 +0800 | 李璐垚 | docs: update day3 deliverables
+91bd048 | 2026-12-29 10:01:07 +0800 | 李璐垚 | docs(day3): update delivery checklist status
+b1b65a9 | 2026-12-29 10:00:32 +0800 | 李璐垚 | docs(day3): add detailed design document and DDL (A-3)
+48effe2 | 2026-12-29 09:39:44 +0800 | 李璐垚 | docs: add plain-language feature and technology explainer
+bd581ab | 2026-12-29 09:24:28 +0800 | 李璐垚 | docs: update day1 and day2 deliverables
+dd1988c | 2026-12-29 09:13:34 +0800 | 李璐垚 | chore(day1): remove obsolete report drafts
+6d12b7f | 2026-12-29 08:56:24 +0800 | 李璐垚 | docs(day2): add overview design document (A-2)
+8bf819e | 2026-12-28 10:54:39 +0800 | 李璐垚 | docs(day1): add ER diagram and finalize black-white deliverables
+1f681ea | 2026-12-28 10:38:41 +0800 | 李璐垚 | docs(day1): use template style and black-white graphics for reports
+19fa5c6 | 2026-12-28 10:24:08 +0800 | 李璐垚 | docs(day1): reformat feasibility report using provided template
+eb0b603 | 2026-12-28 10:06:55 +0800 | 李璐垚 | docs(day1): add feasibility report, requirements spec and division table
+572a272 | 2026-12-28 09:51:36 +0800 | 李璐垚 | chore: ignore and untrack Word temporary lock files
+fe9c26c | 2026-12-28 09:47:26 +0800 | 李璐垚 | feat(M-01~M-11): My LabFlow DIY initial complete project
+
+[git branch -vv]
+* main a89e757 [origin/main: ahead 2] docs(day4): track verification logs and update report references
